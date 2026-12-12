@@ -17,7 +17,7 @@ import CustomerPortal from '@/pages/CustomerPortal';
 import DocDownloadPage from '@/pages/DocDownloadPage';
 import PwaInstallPrompt from '@/components/PwaInstallPrompt';
 
-const SYSTEM_SUSPENDED = true;
+const SYSTEM_SUSPENDED = false;
 
 // Temporary suspension screen shown when SYSTEM_SUSPENDED is true
 function SystemSuspended() {
