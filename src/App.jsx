@@ -17,6 +17,50 @@ import CustomerPortal from '@/pages/CustomerPortal';
 import DocDownloadPage from '@/pages/DocDownloadPage';
 import PwaInstallPrompt from '@/components/PwaInstallPrompt';
 
+const SYSTEM_SUSPENDED = true;
+
+// Temporary suspension screen shown when SYSTEM_SUSPENDED is true
+function SystemSuspended() {
+  return (
+    <div style={{
+      display: 'flex', alignItems: 'center', justifyContent: 'center',
+      minHeight: '100vh', background: '#080C14', padding: 24,
+      fontFamily: 'system-ui, -apple-system, sans-serif',
+    }}>
+      <div style={{
+        maxWidth: 440, width: '100%', background: '#0F172A',
+        border: '1px solid #1E293B', borderRadius: 16, padding: 36,
+        textAlign: 'center', boxShadow: '0 20px 50px rgba(0, 0, 0, 0.5)',
+      }}>
+        <div style={{
+          width: 56, height: 56, borderRadius: '50%',
+          background: 'rgba(245, 158, 11, 0.12)', border: '1px solid rgba(245, 158, 11, 0.3)',
+          display: 'flex', alignItems: 'center', justifyContent: 'center',
+          margin: '0 auto 20px', fontSize: 26, color: '#F59E0B',
+        }}>
+          !
+        </div>
+        <h1 style={{
+          color: '#F8FAFC', fontSize: 22, fontWeight: 700, margin: '0 0 12px',
+        }}>
+          System Temporarily Unavailable
+        </h1>
+        <p style={{
+          color: '#94A3B8', fontSize: 15, lineHeight: 1.6, margin: '0 0 24px',
+        }}>
+          Access to this system has been temporarily suspended. Please call the developer to restore access.
+        </p>
+        <div style={{
+          padding: '12px 16px', borderRadius: 10,
+          background: '#1E293B', color: '#CBD5E1', fontSize: 13,
+        }}>
+          Contact your system developer for assistance.
+        </div>
+      </div>
+    </div>
+  );
+}
+
 // Full-screen loading spinner shown while Supabase resolves the session
 function AppLoader() {
   return (
@@ -39,6 +83,8 @@ function AppLoader() {
 
 export default function App() {
   const { loading, error } = useAuth();
+  if (SYSTEM_SUSPENDED) return <SystemSuspended />;
+
   const pathname = window.location.pathname;
 
   // Handle customer document downloads: /docs/:loanId
